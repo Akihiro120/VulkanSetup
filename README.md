@@ -27,7 +27,7 @@ project(MyGame CXX)
 
 include(FetchContent)
 FetchContent_Declare(VulkanSetup
-    GIT_REPOSITORY https://github.com/<you>/VulkanSetup.git
+    GIT_REPOSITORY https://github.com/Akihiro120/VulkanSetup.git
     GIT_TAG        main)          # better: pin a tag or commit
 # set(VKSETUP_FASTGLTF ON)        # options go before MakeAvailable
 FetchContent_MakeAvailable(VulkanSetup)
