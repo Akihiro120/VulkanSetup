@@ -54,6 +54,15 @@ find_package(Vulkan QUIET COMPONENTS)
 if(Vulkan_LIBRARY)
     get_filename_component(_vksetup_loader "${Vulkan_LIBRARY}" REALPATH)
     target_compile_definitions(vksetup_impl PRIVATE VKSETUP_FALLBACK_LOADER_PATH="${_vksetup_loader}")
+
+    # On macOS, layer manifests (e.g. Homebrew's validation layer) name their
+    # library by bare filename, and dyld only finds those through the app's
+    # rpaths. Give every app linking VulkanSetup an rpath to the loader's folder,
+    # which is where Homebrew and the LunarG SDK keep the layer libraries too.
+    if(APPLE)
+        get_filename_component(_vksetup_loader_dir "${Vulkan_LIBRARY}" DIRECTORY)
+        target_link_options(vksetup_impl INTERFACE "LINKER:-rpath,${_vksetup_loader_dir}")
+    endif()
 endif()
 
 # ---------------------------------------------------------------------------
