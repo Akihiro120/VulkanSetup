@@ -5,7 +5,6 @@
 #   -DFETCHCONTENT_SOURCE_DIR_GLFW=/path/to/glfw
 
 include(FetchContent)
-set(FETCHCONTENT_QUIET OFF)
 
 # Keep third-party options from leaking into the parent's cache unexpectedly.
 set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
